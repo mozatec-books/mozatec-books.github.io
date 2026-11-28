@@ -216,3 +216,4 @@ footer.site img{width:40px;height:40px;border-radius:50%;margin:0 auto 12px}
 .big-cta .pkg-price{font-size:46px;font-weight:700;color:var(--yellow);margin:0 auto 4px}
 .big-cta .pkg-note{color:#dfe3ff;margin:0 auto 24px}
 .big-cta .pkg-note strong{color:#fff}
+.wa-line{display:inline-flex;align-items:center;gap:7px}
