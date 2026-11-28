@@ -36,7 +36,7 @@ header.site{
 }
 .bar{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 2px 8px rgba(28,42,86,.25)}
+.brand img{width:64px;height:64px;border-radius:50%;box-shadow:0 2px 8px rgba(28,42,86,.25)}
 .brand .name{font-weight:700;font-size:19px;line-height:1.1;color:var(--ink)}
 .brand .tag{font-size:12px;color:var(--ink-soft);font-weight:500}
 nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
@@ -213,3 +213,6 @@ footer.site img{width:40px;height:40px;border-radius:50%;margin:0 auto 12px}
   nav.main{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}
   .btn.school{margin-left:0;margin-top:10px}
 }
+.big-cta .pkg-price{font-size:46px;font-weight:700;color:var(--yellow);margin:0 auto 4px}
+.big-cta .pkg-note{color:#dfe3ff;margin:0 auto 24px}
+.big-cta .pkg-note strong{color:#fff}
