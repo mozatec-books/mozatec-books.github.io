@@ -136,7 +136,7 @@ h2{font-size:clamp(26px,4vw,36px);font-weight:700}
 .buy:hover{background:#2b3a9a}
 
 /* stores */
-.stores{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stores{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .store{
   background:#fff;border:2px solid var(--line);border-radius:var(--radius);
   padding:20px;text-decoration:none;color:var(--ink);text-align:center;
@@ -155,7 +155,7 @@ h2{font-size:clamp(26px,4vw,36px);font-weight:700}
 .teaser h2{margin-bottom:10px}
 .teaser p{color:var(--ink-soft)}
 
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .contact-card{
   background:#fff;border:2px solid var(--line);border-radius:var(--radius);
   padding:22px;text-align:center;text-decoration:none;color:var(--ink);
