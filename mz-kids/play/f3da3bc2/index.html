@@ -203,7 +203,14 @@ function moveFly(f){f.style.left=Math.random()*(W-110)+10+"px";f.style.top=(Math
 
 /* ---------- win ---------- */
 function win(){clearItems();$("bigA").textContent=LETTER;$("isfor").textContent=LETTER+" is for "+LET[LETTER].w+"!";$("next").textContent=LI<ORDER.length-1?"Next letter: "+ORDER[LI+1]:"Back to A";starsEarned=3;setStars(3);fanfare();show("win");setTimeout(function(){say(LETTER+". "+LETTER+" is for "+LET[LETTER].w+"!")},900);burst();}
-function burst(){var n=0,iv=setInterval(function(){var d=document.createElement("div");d.textContent=["⭐","✨","🌟"][n%3];d.style.cssText="position:fixed;z-index:9;pointer-events:none;font-size:"+(20+Math.random()*26)+"px;left:"+Math.random()*100+"vw;top:-40px;transition:transform 2.6s ease-in,opacity 2.6s";document.body.appendChild(d);requestAnimationFrame(function(){d.style.transform="translateY("+(H+80)+"px) rotate("+(Math.random()*360)+"deg)";d.style.opacity=".2"});setTimeout(function(){d.remove()},2700);if(++n>40)clearInterval(iv)},90)}
+function burst(){var n=0,cols=["#ff5d73","#ffa62b","#ffd93d","#4cd964","#33c3ff","#a074ff","#ff7ab6"],em=["⭐","✨","🌟","🎉","💫"];
+var iv=setInterval(function(){for(var k=0;k<3;k++){var d=document.createElement("div"),dur=2.4+Math.random()*1.8,star=Math.random()<.45;
+if(star){d.textContent=em[Math.floor(Math.random()*em.length)];d.style.fontSize=(22+Math.random()*34)+"px"}
+else{var w=8+Math.random()*10;d.style.width=w+"px";d.style.height=(w*1.6)+"px";d.style.background=cols[Math.floor(Math.random()*cols.length)];d.style.borderRadius="2px"}
+d.style.cssText+=";position:fixed;z-index:9;pointer-events:none;left:"+Math.random()*100+"vw;top:-50px;transition:transform "+dur+"s ease-in,opacity "+dur+"s";
+(function(d,dur){document.body.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.style.transform="translate("+((Math.random()-.5)*160)+"px,"+(H+90)+"px) rotate("+(Math.random()*900-450)+"deg)";d.style.opacity=".25"})});setTimeout(function(){d.remove()},dur*1000+100)})(d,dur)}
+if(++n>75)clearInterval(iv)},80)}
+$("win").addEventListener("pointerdown",function(e){if(e.target.tagName!=="BUTTON"){burst();chime()}});
 
 /* ---------- flow ---------- */
 $("play").onclick=function(){ac();chime();show("stage");setStars(0);startTrace()};
