@@ -358,10 +358,19 @@
 <section id="contact" class="wrap">
   <div class="sec-head"><h2>Habla con nosotros</h2><span class="sec-note">Respondemos rápido.</span></div>
   <div class="contact-grid">
-    <a class="contact-card" href="mailto:mzhse82@gmail.com">
-      <b>Email</b>
-      <span>mzhse82@gmail.com</span>
-    </a>
+    <form id="cform" class="contact-card" style="display:block;cursor:default" action="https://api.web3forms.com/submit" method="POST">
+      <b>Envíanos un mensaje</b>
+      <input type="hidden" name="access_key" value="5f675ac1-2d81-403a-bc5f-744cdde867fa">
+      <input type="hidden" name="subject" value="MZ Kids website message">
+      <input type="hidden" name="from_name" value="MZ Kids website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <input name="name" required maxlength="80" placeholder="Tu nombre" aria-label="Tu nombre" style="display:block;width:100%;margin:6px 0;padding:10px 12px;border:2px solid #efe6d4;border-radius:12px;font:inherit;color:#1c2a56;background:#fff">
+      <input type="email" name="email" required maxlength="120" placeholder="Tu correo" aria-label="Tu correo" style="display:block;width:100%;margin:6px 0;padding:10px 12px;border:2px solid #efe6d4;border-radius:12px;font:inherit;color:#1c2a56;background:#fff">
+      <textarea name="message" required rows="4" maxlength="2000" placeholder="Tu mensaje" aria-label="Tu mensaje" style="display:block;width:100%;margin:6px 0;padding:10px 12px;border:2px solid #efe6d4;border-radius:12px;font:inherit;color:#1c2a56;background:#fff"></textarea>
+      <button type="submit" style="margin-top:6px;padding:10px 22px;border:0;border-radius:999px;background:#1c2a56;color:#fff;font:inherit;font-weight:700;cursor:pointer">Enviar</button>
+      <span id="cmsg" role="status" style="display:block;margin-top:8px;font-size:.95rem"></span>
+    </form>
+    <script>document.getElementById("cform").addEventListener("submit",function(e){e.preventDefault();var f=e.target,m=document.getElementById("cmsg");m.textContent="...";fetch(f.action,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){if(j.success){m.textContent="¡Gracias! Recibimos tu mensaje y te responderemos pronto.";f.reset()}else{m.textContent="Lo sentimos, algo salió mal. Inténtalo de nuevo."}}).catch(function(){m.textContent="Lo sentimos, algo salió mal. Inténtalo de nuevo."})});</script>
     <a class="contact-card" href="https://www.youtube.com/@MZKidsBooks" target="_blank" rel="noopener">
       <b>YouTube</b>
       <span>Mira los libros cobrar vida</span>
