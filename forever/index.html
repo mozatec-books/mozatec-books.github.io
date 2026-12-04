@@ -60,19 +60,16 @@ form.cf{max-width:520px;margin:8px auto 0;display:flex;flex-direction:column;gap
 3. Məhsulları seçin və ödənişi rəsmi mağazada edin.<br>
 Suallar üçün WhatsApp-dan yazın: <b>051-305-31-99</b></div>
 <section id="contact"><h2>Bizə yazın</h2><p class="sub">Mesajınız birbaşa Gunayın emailinə çatır — ünvanınızı qeyd edin, cavab göndəriləcək.</p>
-<form class="cf" id="cf"><input name="name" placeholder="Adınız" required><input name="contact" placeholder="Email və ya telefon nömrəniz" required><textarea name="message" rows="4" placeholder="Mesajınız" required></textarea><button type="submit">Göndər</button><div id="cfmsg"></div></form></section>
+<form class="cf" id="cf" method="POST"><input type="hidden" name="_subject" value="Kataloq saytından yeni mesaj"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mozatec-books.github.io/forever/?sent=1"><input name="name" placeholder="Adınız" required><input name="contact" placeholder="Email və ya telefon nömrəniz" required><textarea name="message" rows="4" placeholder="Mesajınız" required></textarea><button type="submit">Göndər</button><div id="cfmsg"></div></form></section>
 <footer>
 <a class="pdf" href="katalog.pdf">📄 Tam kataloqu PDF yüklə</a>
 <div style="margin-top:14px">Gunay Aghayeva · Tel / WhatsApp: <a href="tel:+994513053199">051-305-31-99</a></div>
 </footer>
 <script>
 
-document.getElementById('cf').addEventListener('submit',function(ev){
-ev.preventDefault();
-var f=ev.target,m=document.getElementById('cfmsg');
-m.textContent='Göndərilir...';m.className='';
-fetch(atob('aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FqYXgvYWdheWV2YWd1bmF5MTEzM0BnbWFpbC5jb20='),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:f.name.value,'əlaqə':f.contact.value,message:f.message.value,_subject:'Kataloq saytından yeni mesaj',_template:'table',_captcha:'false'})}).then(function(r){return r.json()}).then(function(d){m.textContent='Mesajınız göndərildi. Təşəkkürlər!';m.className='ok';f.reset();}).catch(function(){m.textContent='Göndərilmədi — zəhmət olmasa WhatsApp ilə yazın.';m.className='err';});
-});
+var cf=document.getElementById('cf');
+cf.action=atob('aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FnYXlldmFndW5heTExMzNAZ21haWwuY29t');
+if(location.search.indexOf('sent=1')>-1){{var m=document.getElementById('cfmsg');m.textContent='Mesajınız göndərildi. Təşəkkürlər!';m.className='ok';}}
 document.getElementById('orderBtn').addEventListener('click',function(){
 try{fetch('https://abacus.jasoncameron.dev/hit/gunay-forever-catalog/order-click',{mode:'no-cors',cache:'no-store'}).catch(function(){});}catch(e){}
 });
