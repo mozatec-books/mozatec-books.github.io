@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2">
+<link rel="stylesheet" href="../styles.css?v=3">
 <style>
 body{font-family:"Fredoka","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,.eyebrow,.name{letter-spacing:0}
@@ -391,7 +391,8 @@ nav.main{margin-right:auto;margin-left:0}
 <script>
 (function(){
 var bits=['\u2744','\u2744','\u2744','\u2745','\u2736','\u2B50','\u{1F381}','\u{1F339}','\u273F'];
-var n=26;
+var n=window.innerWidth<700?12:26;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)n=0;
 for(var i=0;i<n;i++){
 var s=document.createElement('span');s.className='snow '+((i%3===0)?'bit':'flake');
 s.textContent=bits[i%bits.length];

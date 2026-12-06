@@ -51,7 +51,15 @@ h2::before{content:"❄ ";color:#c9a227;font-size:18px}
 section.videos h2::before,section#join h2::before{content:"🎄 ";color:inherit}
 .snow{position:fixed;top:-24px;z-index:60;pointer-events:none;color:#8fb0c9;text-shadow:0 0 3px rgba(120,150,180,.35);animation:snowfall linear infinite}
 @keyframes snowfall{to{transform:translateY(108vh) rotate(300deg)}}
-</style></head><body>
+.xmas-greet{position:relative;z-index:60;overflow:hidden;text-align:center;padding:12px 16px 10px;background:linear-gradient(90deg,#7d1a10,#a5281b 25%,#c22e20 50%,#a5281b 75%,#7d1a10);border-bottom:3px solid #c9a227}
+.xmas-greet .g1{margin:0;font-size:clamp(19px,3.6vw,28px);font-weight:800;letter-spacing:.4px;background:linear-gradient(90deg,#ffd700,#fffbe6 25%,#ffd700 50%,#fff3b0 75%,#ffd700);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gshimmer 3.2s linear infinite}
+.xmas-greet .g2{margin:3px 0 0;color:#ffe9a8;font-size:clamp(12px,2.2vw,15px);animation:gglow 2.6s ease-in-out infinite}
+@keyframes gshimmer{to{background-position:200% center}}
+@keyframes gglow{0%,100%{opacity:.8}50%{opacity:1;text-shadow:0 0 10px rgba(255,215,0,.75)}}
+.xmas-greet .tw{position:absolute;color:#fff;opacity:.25;font-size:13px;pointer-events:none;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.snow{animation:none;display:none}.xmas-greet .g1,.xmas-greet .g2,.xmas-greet .tw{animation:none}}
+</style></head><body><div class="xmas-greet"><span class="tw" style="top:6px;left:7%">&#10022;</span><span class="tw" style="top:14px;left:22%;animation-delay:.5s">&#10022;</span><span class="tw" style="top:5px;right:12%;animation-delay:.9s">&#10022;</span><span class="tw" style="top:16px;right:26%;animation-delay:.3s">&#10022;</span><span class="tw" style="top:9px;left:45%;animation-delay:1.2s">&#10022;</span><span class="tw" style="top:12px;right:44%;animation-delay:.7s">&#10022;</span><p class="g1">&#127876; Miladınız və Yeni İliniz mübarək! &#127876;</p><p class="g2">Yeni ildə sizə və ailənizə sağlamlıq, xoşbəxtlik və firavanlıq arzulayırıq &#10024;</p></div>
 <header class="hero">
 <div class="brand">FOREVER LIVING PRODUCTS</div>
 <h1>Təbii Gözəllik və Sağlam Həyat</h1>
@@ -92,7 +100,7 @@ var cf=document.getElementById('cf');
 cf.action=atob('aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FnYXlldmFndW5heTExMzNAZ21haWwuY29t');
 if(location.search.indexOf('sent=1')>-1){{var m=document.getElementById('cfmsg');m.textContent='Mesajınız göndərildi. Təşəkkürlər!';m.className='ok';}}
 
-(function(){var n=18;for(var i=0;i<n;i++){var s=document.createElement('span');s.className='snow';s.textContent='❄';var sz=8+Math.random()*10;s.style.left=(Math.random()*100)+'vw';s.style.fontSize=sz+'px';s.style.opacity=(0.35+Math.random()*0.4).toFixed(2);s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(s);}})();
+(function(){var n=window.innerWidth<700?8:18;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)n=0;for(var i=0;i<n;i++){var s=document.createElement('span');s.className='snow';s.textContent='❄';var sz=8+Math.random()*10;s.style.left=(Math.random()*100)+'vw';s.style.fontSize=sz+'px';s.style.opacity=(0.35+Math.random()*0.4).toFixed(2);s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(s);}})();
 var jf=document.getElementById('jf');
 jf.action=atob('aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FnYXlldmFndW5heTExMzNAZ21haWwuY29t');
 if(location.search.indexOf('sent=join')>-1){var m=document.getElementById('jfmsg');m.textContent='Müraciətiniz göndərildi. Təşəkkürlər!';m.className='ok';}

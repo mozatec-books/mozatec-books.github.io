@@ -13,9 +13,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2">
+<link rel="stylesheet" href="../styles.css?v=3">
 </head>
 <body>
+<div class="xmas-greet"><span class="tw" style="top:6px;left:7%">&#10022;</span><span class="tw" style="top:14px;left:22%;animation-delay:.5s">&#10022;</span><span class="tw" style="top:5px;right:12%;animation-delay:.9s">&#10022;</span><span class="tw" style="top:16px;right:26%;animation-delay:.3s">&#10022;</span><span class="tw" style="top:9px;left:45%;animation-delay:1.2s">&#10022;</span><span class="tw" style="top:12px;right:44%;animation-delay:.7s">&#10022;</span><p class="g1">&#127876; &iexcl;Feliz Navidad y Pr&oacute;spero A&ntilde;o Nuevo! &#127876;</p><p class="g2">Los mejores deseos para ti y tus peque&ntilde;os h&eacute;roes de la familia MZ Kids &#10024;</p></div>
 
 <header class="site">
   <div class="wrap bar">
@@ -389,7 +390,8 @@
 <script>
 (function(){
 var bits=['\u2744','\u2744','\u2744','\u2745','\u2736','\u2B50','\u{1F381}','\u{1F339}','\u273F'];
-var n=26;
+var n=window.innerWidth<700?12:26;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)n=0;
 for(var i=0;i<n;i++){
 var s=document.createElement('span');s.className='snow '+((i%3===0)?'bit':'flake');
 s.textContent=bits[i%bits.length];
