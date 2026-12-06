@@ -210,7 +210,8 @@ footer.site img{width:40px;height:40px;border-radius:50%;margin:0 auto 12px}
 }
 @media(max-width:620px){
   .grid{grid-template-columns:repeat(2,1fr)}
-  nav.main{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}
+  nav.main{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;padding-bottom:4px}
+  nav.main a{white-space:nowrap;padding:7px 10px;font-size:14px}
   .btn.school{margin-left:0;margin-top:10px}
 }
 .big-cta .pkg-price{font-size:46px;font-weight:700;color:var(--yellow);margin:0 auto 4px}
