@@ -42,6 +42,15 @@ form.cf{max-width:520px;margin:8px auto 0;display:flex;flex-direction:column;gap
 .cb audio{width:100%;height:34px;margin-top:8px}.cb .aud-cap{font-size:12px;color:#4a7c59;font-weight:700;margin-top:8px}
 a[x-apple-data-detectors],a[href^="tel:"]{color:inherit!important;text-decoration:none!important;font-weight:inherit!important}.btn-join{background:#00693c;color:#fff}
 .cf .privacy{font-size:12px;color:#5c6f60;text-align:center}
+
+/* --- festive (visual only) --- */
+header.hero{border-top:6px solid #c9a227;border-image:linear-gradient(90deg,#a5281b 0%,#c9a227 30%,#00693c 55%,#c9a227 80%,#a5281b 100%) 1;position:relative;overflow:visible}
+header.hero::before{content:"";position:absolute;top:-6px;left:24px;width:2px;height:26px;background:#c9a227;box-shadow:0 26px 0 8px #a5281b;border-radius:0 0 8px 8px}
+header.hero::after{content:"";position:absolute;top:-6px;right:24px;width:2px;height:34px;background:#c9a227;box-shadow:0 34px 0 10px #c9a227;border-radius:0 0 10px 10px}
+h2::before{content:"❄ ";color:#c9a227;font-size:18px}
+section.videos h2::before,section#join h2::before{content:"🎄 ";color:inherit}
+.snow{position:fixed;top:-24px;z-index:60;pointer-events:none;color:#8fb0c9;text-shadow:0 0 3px rgba(120,150,180,.35);animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translateY(108vh) rotate(300deg)}}
 </style></head><body>
 <header class="hero">
 <div class="brand">FOREVER LIVING PRODUCTS</div>
@@ -56,6 +65,14 @@ a[x-apple-data-detectors],a[href^="tel:"]{color:inherit!important;text-decoratio
 </div>
 <div class="note">Sifariş və ödəniş yalnız Forever-in rəsmi mağazasında (flpaze.com) aparılır. Sifariş verərkən sponsor kodu olaraq <b>994-004-014-809</b> göstərin.</div>
 </header>
+<section id="join"><h2>Forever Living Products (qlobal şirkət) rəsmi distribyutoru kimi bizə qoşulun</h2><p class="sub">Rəsmi distribyutor kimi işə başlamaq istəyənlər "İndi qoşul" düyməsinə klikləyərək rəsmi qeydiyyat səhifəsinə keçə bilər.</p>
+<div class="howto"><b>Qoşulmaq sadədir:</b><br>
+1. "İndi qoşul" düyməsi ilə rəsmi saytda (flpaze.com) qeydiyyatdan keçin — sponsor kodu: <b>994-004-014-809</b>.<br>
+2. Qoşulmaq üçün ilk sifariş (başlanğıc məhsul dəsti) tələb olunur — qeydiyyatdan sonra <b>14 gün</b> ərzində onlayn verilməlidir, əks halda qeydiyyat ləğv olunur.<br>
+Suallarınız varsa, aşağıdakı formu doldurun — sizinlə əlaqə saxlayacağıq.</div>
+<div class="cta"><a class="btn btn-join" href="https://flpaze.com/ref/994004014809">🤝 İndi qoşul</a><a class="btn btn-wa" href="https://wa.me/994513053199?text=Salam!%20Distribyutor%20kimi%20qo%C5%9Fulmaq%20ist%C9%99yir%C9%99m.">💬 WhatsApp ilə yazın</a></div>
+<form class="cf" id="jf" method="POST"><input type="hidden" name="_subject" value="Kataloq: Qoşulmaq istəyirəm"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mozatec-books.github.io/forever/?sent=join"><input type="text" name="_honey" style="display:none"><input name="name" placeholder="Adınız" required><input name="phone" type="tel" placeholder="Telefon nömrəniz (WhatsApp)" required><textarea name="message" rows="3" placeholder="Qısa məlumat və ya sualınız (istəyə bağlı)"></textarea><button type="submit">Göndər</button><div class="privacy">Sizinlə əlaqə saxlanılacaq. Formu göndərməklə məlumatlarınızın sizinlə əlaqə üçün istifadəsinə razılıq verirsiniz.</div><div id="jfmsg"></div></form></section>
+
 <section class="videos">
 <figure><video controls playsinline preload="metadata" src="forever-aloe-ad-az.mp4" type="video/mp4"></video><figcaption>Aloe Vera Gel — video təqdimat</figcaption></figure>
 <figure><video controls playsinline preload="metadata" src="forever-aloe-ad-ru.mp4" type="video/mp4"></video><figcaption>Rus dilində video təqdimat</figcaption></figure>
@@ -69,13 +86,6 @@ a[x-apple-data-detectors],a[href^="tel:"]{color:inherit!important;text-decoratio
 2. Qeydiyyat zamanı sponsorun <b>Gunay Aghayeva</b> olduğunu təsdiqləyin (kod: <b>994-004-014-809</b>).<br>
 3. Məhsulları seçin və ödənişi rəsmi mağazada edin.<br>
 Suallar üçün WhatsApp-dan yazın: <b>051-305-31-99</b></div>
-<section id="join"><h2>Distribyutor kimi şəbəkəmizə qoşulun</h2><p class="sub">Distribyutor kimi şəbəkəmizə qoşulmaq istəyən hər kəs "İndi qoşul" düyməsinə klikləyərək rəsmi qeydiyyat səhifəsinə keçə bilər.</p>
-<div class="howto"><b>Qoşulmaq sadədir:</b><br>
-1. "İndi qoşul" düyməsi ilə rəsmi saytda (flpaze.com) qeydiyyatdan keçin — sponsor kodu: <b>994-004-014-809</b>.<br>
-2. Qoşulmaq üçün ilk sifariş (başlanğıc məhsul dəsti) tələb olunur — qeydiyyatdan sonra <b>14 gün</b> ərzində onlayn verilməlidir, əks halda qeydiyyat ləğv olunur.<br>
-Suallarınız varsa, aşağıdakı formu doldurun — sizinlə əlaqə saxlayacağıq.</div>
-<div class="cta"><a class="btn btn-join" href="https://flpaze.com/ref/994004014809">🤝 İndi qoşul</a><a class="btn btn-wa" href="https://wa.me/994513053199?text=Salam!%20Distribyutor%20kimi%20qo%C5%9Fulmaq%20ist%C9%99yir%C9%99m.">💬 WhatsApp ilə yazın</a></div>
-<form class="cf" id="jf" method="POST"><input type="hidden" name="_subject" value="Kataloq: Qoşulmaq istəyirəm"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mozatec-books.github.io/forever/?sent=join"><input type="text" name="_honey" style="display:none"><input name="name" placeholder="Adınız" required><input name="phone" type="tel" placeholder="Telefon nömrəniz (WhatsApp)" required><textarea name="message" rows="3" placeholder="Qısa məlumat və ya sualınız (istəyə bağlı)"></textarea><button type="submit">Göndər</button><div class="privacy">Sizinlə əlaqə saxlanılacaq. Formu göndərməklə məlumatlarınızın sizinlə əlaqə üçün istifadəsinə razılıq verirsiniz.</div><div id="jfmsg"></div></form></section>
 <section id="contact"><h2>Bizə yazın</h2><p class="sub">Mesajınız birbaşa Gunayın emailinə çatır — ünvanınızı qeyd edin, cavab göndəriləcək.</p>
 <form class="cf" id="cf" method="POST"><input type="hidden" name="_subject" value="Kataloq saytından yeni mesaj"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mozatec-books.github.io/forever/?sent=1"><input name="name" placeholder="Adınız" required><input name="contact" placeholder="Email və ya telefon nömrəniz" required><textarea name="message" rows="4" placeholder="Mesajınız" required></textarea><button type="submit">Göndər</button><div id="cfmsg"></div></form></section>
 <footer>
@@ -87,6 +97,8 @@ Suallarınız varsa, aşağıdakı formu doldurun — sizinlə əlaqə saxlayaca
 var cf=document.getElementById('cf');
 cf.action=atob('aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FnYXlldmFndW5heTExMzNAZ21haWwuY29t');
 if(location.search.indexOf('sent=1')>-1){{var m=document.getElementById('cfmsg');m.textContent='Mesajınız göndərildi. Təşəkkürlər!';m.className='ok';}}
+
+(function(){var n=18;for(var i=0;i<n;i++){var s=document.createElement('span');s.className='snow';s.textContent='❄';var sz=8+Math.random()*10;s.style.left=(Math.random()*100)+'vw';s.style.fontSize=sz+'px';s.style.opacity=(0.35+Math.random()*0.4).toFixed(2);s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(s);}})();
 var jf=document.getElementById('jf');
 jf.action=atob('aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FnYXlldmFndW5heTExMzNAZ21haWwuY29t');
 if(location.search.indexOf('sent=join')>-1){var m=document.getElementById('jfmsg');m.textContent='Müraciətiniz göndərildi. Təşəkkürlər!';m.className='ok';}
