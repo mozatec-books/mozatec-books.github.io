@@ -66,8 +66,36 @@
   </div>
 </footer>
 
+<div class="side-festive left"></div><div class="side-festive right"></div>
+<button id="musicToggle" aria-label="Christmas music" title="Christmas music">🎵</button>
+<audio id="xmasMusic" src="/mz-kids/jingle-bells.mp3" loop preload="none"></audio>
 <script>
-(function(){var n=18;for(var i=0;i<n;i++){var s=document.createElement('span');s.className='snow';s.textContent='\u2744';var sz=8+Math.random()*10;s.style.left=(Math.random()*100)+'vw';s.style.fontSize=sz+'px';s.style.opacity=(0.35+Math.random()*0.4).toFixed(2);s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(s);}})();
+(function(){
+var bits=['\u2744','\u2744','\u2744','\u2745','\u2736','\u2B50','\u{1F381}','\u{1F339}','\u273F'];
+var n=26;
+for(var i=0;i<n;i++){
+var s=document.createElement('span');s.className='snow '+((i%3===0)?'bit':'flake');
+s.textContent=bits[i%bits.length];
+var sz=9+Math.random()*12;
+s.style.left=(Math.random()*100)+'vw';
+s.style.fontSize=sz+'px';
+s.style.opacity=(0.35+Math.random()*0.4).toFixed(2);
+s.style.animationDuration=(9+Math.random()*10)+'s';
+s.style.animationDelay=(-Math.random()*14)+'s';
+document.body.appendChild(s);
+}
+var btn=document.getElementById('musicToggle'),au=document.getElementById('xmasMusic');
+au.volume=0.25;
+var started=false;
+function startMusic(){if(started)return;started=true;au.play().then(function(){btn.classList.add('playing');btn.textContent='\u{1F50A}';}).catch(function(){started=false;});}
+au.play().then(function(){started=true;btn.classList.add('playing');btn.textContent='\u{1F50A}';}).catch(function(){
+['pointerdown','touchstart','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,startMusic,{once:false,passive:true});});
+});
+btn.addEventListener('click',function(){
+if(au.paused){startMusic();}
+else{au.pause();started=false;btn.classList.remove('playing');btn.textContent='\u{1F3B5}';}
+});
+})();
 </script>
 </body>
 </html>
