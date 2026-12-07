@@ -27,6 +27,16 @@
 .mural ul{margin:12px 0 12px 20px;color:var(--ink-soft)}.mural li{margin-bottom:10px}
 .mural .note{font-weight:600}
 @media(max-width:900px){.pgrid{grid-template-columns:repeat(2,1fr)}.sizes{grid-template-columns:1fr}.mural{grid-template-columns:1fr}}
+
+.fan{display:flex;justify-content:center;align-items:flex-end;margin:6px auto 4px;max-width:1080px;padding:20px 0 10px}
+.fan a{display:block;flex:0 0 32%;transition:transform .25s}
+.fan img{width:100%;aspect-ratio:707/1000;object-fit:cover;border-radius:14px;border:8px solid #fff;box-shadow:0 18px 40px rgba(20,30,90,.35);display:block;background:#fff}
+.fan a:nth-child(1){transform:rotate(-5deg) translateY(18px);margin-right:-3%}
+.fan a:nth-child(2){flex-basis:38%;z-index:2;transform:translateY(-8px)}
+.fan a:nth-child(3){transform:rotate(5deg) translateY(18px);margin-left:-3%}
+.fan a:hover{transform:translateY(-12px) scale(1.02);z-index:3}
+.fan-cap{text-align:center;color:var(--ink-soft);font-size:14px;margin-top:14px}
+@media(max-width:700px){.fan a:nth-child(1){transform:rotate(-4deg)}.fan a:nth-child(3){transform:rotate(4deg)}.fan img{border-width:4px;border-radius:8px}}
 </style>
 </head>
 <body>
@@ -58,6 +68,14 @@
   <span class="eyebrow">Zona Infantil</span>
   <h1>Especialistas en diseño de paredes para guarderías</h1>
   <p class="sub">Arte de pared de calidad que convierte las paredes de guarderías y aulas en lugares que los niños aman. Solo archivos digitales listos para imprimir: usted imprime en su ciudad, al tamaño que necesita su pared.</p>
+</section>
+<section class="wrap">
+  <div class="fan">
+    <a href="../img/poster-123-es.jpg" target="_blank" rel="noopener"><img src="../img/poster-123-es.jpg" alt="Póster 1 2 3, contar del 1 al 10"></a>
+    <a href="../img/poster-abc-es.jpg" target="_blank" rel="noopener"><img src="../img/poster-abc-es.jpg" alt="Póster del abecedario, de la A a la Z"></a>
+    <a href="../img/poster-safety-es.jpg" target="_blank" rel="noopener"><img src="../img/poster-safety-es.jpg" alt="Póster de reglas de seguridad"></a>
+  </div>
+  <p class="fan-cap">Toque cualquier póster para abrirlo en tamaño completo. Aquí: 1 2 3, ABC y Reglas de seguridad.</p>
 </section>
 <section class="wrap">
   <div class="sec-head"><h2>Pósters de muestra</h2><span class="sec-note">Cuatro series, cada una en español e inglés.</span></div>
