@@ -107,8 +107,8 @@ function update(){if(state==='maze'){updateMaze();return}if(state!=='play')retur
  for(const o of objs){o.y+=speed*(o.k==='croc'?1.15:1);if(o.k==='croc'){o.x+=o.dir*1.2;if(o.x<70||o.x>W-70)o.dir*=-1}
   const dx=Math.abs(o.x-boatX),dy=Math.abs(o.y-(H-200));const cr=o.k==='croc';
   if(!o.done&&dx<(cr?46:46)&&dy<(cr?105:60)){o.done=true;
-   if(o.k==='key'){keys++;sfx.key();flash=8;msg='Golden key '+keys+'/3';msgT=60;if(keys>=3){state='riddle';riddleSel=-1}}
-   else{lives--;sfx.hit();shake=14;msg=cr?'Snap! Watch the crocodiles':'Ouch! Rock';msgT=60;if(lives<=0)state='lose'}}}
+   if(o.k==='key'){burst(o.x,o.y,'#ffd84a',26);ft.push({x:o.x,y:o.y,a:1,s:'+100',c:'#ffe27a'});score+=1000;keys++;sfx.key();flash=8;msg='Golden key '+keys+'/3';msgT=60;if(keys>=3){state='riddle';riddleSel=-1}}
+   else{burst(o.x,o.y,cr?'#9be36b':'#d9c9a0',16);lives--;sfx.hit();shake=14;msg=cr?'Snap! Watch the crocodiles':'Ouch! Rock';msgT=60;if(lives<=0)state='lose'}}}
  objs=objs.filter(o=>o.y<H+160&&!o.done)}
 function scene(demo){const sc=(t*speed*.5)%(2*H);g.fillStyle='#0a6a86';g.fillRect(0,0,W,H);
  for(let k=-2;k<=1;k++){const y=sc+k*H;if(y>H||y+H<0)continue;g.save();if(k%2!==0){g.translate(0,y+H);g.scale(1,-1);g.drawImage(I.water,0,0,W,H)}else g.drawImage(I.water,0,y,W,H);g.restore()}
@@ -132,7 +132,7 @@ function clearBtns(){for(const k in btns)delete btns[k]}
 function hud(){band(0,0,W,62);for(let i=0;i<3;i++){g.globalAlpha=i<keys?1:.3;sprite(I.ankh,34+i*38,31,26);g.globalAlpha=1}
  for(let i=0;i<3;i++){g.fillStyle=i<lives?'#ff5a5a':'#3a2a2a';g.beginPath();const hx=W-100+i*30,hy=30;g.moveTo(hx,hy+8);g.bezierCurveTo(hx-14,hy-4,hx-8,hy-16,hx,hy-7);g.bezierCurveTo(hx+8,hy-16,hx+14,hy-4,hx,hy+8);g.fill()}
  const sc0=score/10|0;if(sc0>best){best=sc0;try{localStorage.setItem('nd_best',best)}catch(e){}}txt(''+sc0,W/2+10,34,26);txt('Best '+best,W/2+10,56,13,'#fff')}
-let wk=[];let best=+(localStorage.getItem('nd_best')||0);function draw(){if(loaded<names.length||!skyC){g.fillStyle='#0b1740';g.fillRect(0,0,W,H);return}
+let wk=[],pt=[],ft=[];function burst(x,y,c,n){for(let i=0;i<n;i++){const an=Math.random()*6.283,v=1.5+Math.random()*4;pt.push({x:x,y:y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,a:1,c:c})}}let best=+(localStorage.getItem('nd_best')||0);function draw(){if(loaded<names.length||!skyC){g.fillStyle='#0b1740';g.fillRect(0,0,W,H);return}
  g.save();if(shake>0){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake--}
  if(state==='title'){g.drawImage(I.title,0,0,W,H);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,0,W,H);band(0,40,W,70);txt('RAMSES',W/2,175,70);txt('NILE DASH',W/2,235,46,'#fff');clearBtns();
   frame(40,H-330,W-80,250);wrap('Dodge the crocodiles. Collect 3 golden keys. Solve the riddle of the sun.',W/2,H-285,22,30,360);addBtn('start',W/2-100,H-205,200,64,'PLAY');g.drawImage(I.logo,W/2-30,H-70,60,60)}
@@ -140,6 +140,8 @@ let wk=[];let best=+(localStorage.getItem('nd_best')||0);function draw(){if(load
   for(const o of objs){if(o.k==='croc'){const open=Math.sin(t/9+o.phase)>0;sprite(open?I.croc1:I.croc2,o.x,o.y,86,Math.PI+o.dir*.12*Math.sin(t/12+o.phase))}else if(o.k==='key'){g.save();g.shadowColor='#ffe27a';g.shadowBlur=24;sprite(I.ankh,o.x,o.y+Math.sin(t/8)*4,52,Math.sin(t/20)*.2);g.restore()}else sprite(I.rock,o.x,o.y,62,o.y/60)}
   g.save();g.globalAlpha=.25;g.fillStyle='#000';g.beginPath();g.ellipse(boatX+6,H-190,30,80,0,0,7);g.fill();g.restore();if(state==='play'){wk.push({x:boatX,y:H-150,a:1});}for(let i=wk.length-1;i>=0;i--){const w=wk[i];w.y+=speed;w.a-=.025;if(w.a<=0){wk.splice(i,1);continue}g.save();g.globalAlpha=w.a*.5;g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.ellipse(w.x-14-(1-w.a)*18,w.y,5+(1-w.a)*8,2.5,0,0,7);g.stroke();g.beginPath();g.ellipse(w.x+14+(1-w.a)*18,w.y,5+(1-w.a)*8,2.5,0,0,7);g.stroke();g.restore()}
   sprite(I.boat,boatX,H-200+Math.sin(bob)*3,84,Math.sin(bob*.7)*.03+(targetX-boatX)*.002);
+  for(let i=pt.length-1;i>=0;i--){const p=pt[i];p.x+=p.vx;p.y+=p.vy+speed*.3;p.a-=.03;if(p.a<=0){pt.splice(i,1);continue}g.save();g.globalAlpha=p.a;g.fillStyle=p.c;g.shadowColor=p.c;g.shadowBlur=8;g.beginPath();g.arc(p.x,p.y,3.5*p.a+1,0,7);g.fill();g.restore()}
+  for(let i=ft.length-1;i>=0;i--){const f=ft[i];f.y-=1.6;f.a-=.02;if(f.a<=0){ft.splice(i,1);continue}g.save();g.globalAlpha=f.a;txt(f.s,f.x,f.y,30,f.c);g.restore()}
   if(flash>0){g.fillStyle='rgba(255,220,100,'+flash/22+')';g.fillRect(0,0,W,H);flash--}
   hud();if(msgT>0){msgT--;txt(msg,W/2,110,26,'#fff')}
   clearBtns();
