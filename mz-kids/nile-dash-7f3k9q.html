@@ -149,7 +149,7 @@ let sh=0,wk=[],pt=[],ft=[],lt=[];function burst(x,y,c,n){for(let i=0;i<n;i++){co
   if(flash>0){g.fillStyle='rgba(255,220,100,'+flash/22+')';g.fillRect(0,0,W,H);flash--}
   hud();if(msgT>0){msgT--;txt(msg,W/2,110,26,'#fff')}
   clearBtns();
-  if(state==='lose'){g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,W,H);frame(50,300,W-100,330);txt('The crocodiles won!',W/2,400,34);txt('Keys: '+keys+'/3',W/2,450,28,'#fff');addBtn('again',W/2-110,500,220,70,'TRY AGAIN')}
+  if(state==='lose'){g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,W,H);frame(50,300,W-100,330);txt('The Nile won this time!',W/2,400,34);txt('Keys: '+keys+'/3',W/2,450,28,'#fff');addBtn('again',W/2-110,500,220,70,'TRY AGAIN')}
   if(state==='riddle'){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,W,H);frame(30,130,W-60,650);txt('You found 3 keys!',W/2,215,34);txt('RIDDLE OF THE STONE',W/2,265,24,'#fff');wrap('I rise every day and make the Nile smile. Without me, nothing lives. Who am I?',W/2,325,26,36,400);
    ['The Moon','The Sun','A Star'].forEach((a,i)=>addBtn('a'+i,W/2-120,470+i*95,240,68,a,riddleSel===i))}}
  else if(state==='maze'){drawMaze();clearBtns()}
@@ -165,5 +165,5 @@ function pos(e){const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;re
 function click(k){if(k==='mretry'){startMaze(M.L);return}if(k==='start'||k==='again'){reset();state='play';sfx.splash()}else if(k[0]==='a'){const i=+k[1];riddleSel=i;if(i===1){sfx.ok();setTimeout(()=>{startMaze(1)},600)}else sfx.no()}}
 function press(e){e.preventDefault();audio();const[x,y]=pos(e);for(const k in btns){const[a,b,w,h]=btns[k];if(x>a&&x<a+w&&y>b&&y<b+h){click(k);return}}if(state==='play')targetX=Math.max(50,Math.min(W-50,x));if(state==='maze'){mdown=true;mp=[x,y]}}
 cv.addEventListener('pointerdown',press);cv.addEventListener('pointerup',()=>{mdown=false});cv.addEventListener('pointercancel',()=>{mdown=false});cv.addEventListener('pointermove',e=>{if(state==='play'&&(e.buttons||e.pointerType==='touch')){targetX=Math.max(50,Math.min(W-50,pos(e)[0]))}if(state==='maze'&&mdown)mp=pos(e)});
-addEventListener('keydown',e=>{audio();if(state==='maze'){const d={ArrowUp:'n',ArrowDown:'s',ArrowLeft:'w',ArrowRight:'e'}[e.key];if(d)stepPlayer(d)}if(e.key==='ArrowLeft')targetX=Math.max(50,targetX-70);if(e.key==='ArrowRight')targetX=Math.min(W-50,targetX+70)});
+addEventListener('keydown',e=>{audio();if(state==='maze'){const d={ArrowUp:'n',ArrowDown:'s',ArrowLeft:'w',ArrowRight:'e',w:'n',s:'s',a:'w',d:'e',W:'n',S:'s',A:'w',D:'e'}[e.key];if(d)stepPlayer(d)}if(state==='lose'||state==='win'){if(e.key==='Enter'||e.key===' '){click('again')}}if(state==='title'&&(e.key==='Enter'||e.key===' '))click('start');if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')targetX=Math.max(50,targetX-70);if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')targetX=Math.min(W-50,targetX+70)});
 </script></body></html>
