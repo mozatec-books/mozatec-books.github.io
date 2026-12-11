@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Ramses: Nile Dash</title>
-<style>html,body{margin:0;height:100%;background:#0b1740;overflow:hidden;touch-action:none}canvas{display:block;margin:0 auto;height:100vh;max-width:100vw;background:#000}</style></head><body><canvas id=c width=540 height=960></canvas>
+<style>html,body{margin:0;height:100%;background:#0b1740;overflow:hidden}body{display:grid;place-items:center}canvas{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:auto;aspect-ratio:9/16;touch-action:none;background:#000}</style></head><body><canvas id=c width=540 height=960></canvas>
 <script src="nile-a1-7f3k9q.js"></script><script src="nile-a2-7f3k9q.js"></script>
 <script>
 const A=Object.assign({},A1,A2);
@@ -163,7 +163,9 @@ function startDemo(){reset();state='play';t=200;speed=5;keys=1;objs=[{k:'croc',x
 setTimeout(()=>{if(hs==='#play')reset(),state='play';if(hs==='#demo')startDemo();if(hs==='#lose')reset(),state='lose';if(hs==='#riddle'){reset();keys=3;state='riddle'}if(hs==='#win')state='win';if(hs==='#maze1')startMaze(1);if(hs==='#maze2')startMaze(2)},300);
 function pos(e){const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return[(p.clientX-r.left)*W/r.width,(p.clientY-r.top)*H/r.height]}
 function click(k){if(k==='mretry'){startMaze(M.L);return}if(k==='start'||k==='again'){reset();state='play';sfx.splash()}else if(k[0]==='a'){const i=+k[1];riddleSel=i;if(i===1){sfx.ok();setTimeout(()=>{startMaze(1)},600)}else sfx.no()}}
-function press(e){e.preventDefault();audio();const[x,y]=pos(e);for(const k in btns){const[a,b,w,h]=btns[k];if(x>a&&x<a+w&&y>b&&y<b+h){click(k);return}}if(state==='play')targetX=Math.max(50,Math.min(W-50,x));if(state==='maze'){mdown=true;mp=[x,y]}}
-cv.addEventListener('pointerdown',press);cv.addEventListener('pointerup',()=>{mdown=false});cv.addEventListener('pointercancel',()=>{mdown=false});cv.addEventListener('pointermove',e=>{if(state==='play'&&(e.buttons||e.pointerType==='touch')){targetX=Math.max(50,Math.min(W-50,pos(e)[0]))}if(state==='maze'&&mdown)mp=pos(e)});
+let activePointer=null;
+function press(e){if(activePointer!==null||!e.isPrimary||e.button!==0)return;e.preventDefault();audio();const[x,y]=pos(e);for(const k in btns){const[a,b,w,h]=btns[k];if(x>a&&x<a+w&&y>b&&y<b+h){click(k);return}}if(state==='play'||state==='maze'){activePointer=e.pointerId;cv.setPointerCapture(e.pointerId);if(state==='play')targetX=Math.max(50,Math.min(W-50,x));else{mdown=true;mp=[x,y]}}}
+function endPointer(e){if(e.pointerId===activePointer){activePointer=null;mdown=false}}
+cv.addEventListener('pointerdown',press);for(const name of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(name,endPointer);cv.addEventListener('pointermove',e=>{if(e.pointerId!==activePointer)return;if(state==='play')targetX=Math.max(50,Math.min(W-50,pos(e)[0]));if(state==='maze'&&mdown)mp=pos(e)});
 addEventListener('keydown',e=>{audio();if(state==='maze'){const d={ArrowUp:'n',ArrowDown:'s',ArrowLeft:'w',ArrowRight:'e',w:'n',s:'s',a:'w',d:'e',W:'n',S:'s',A:'w',D:'e'}[e.key];if(d)stepPlayer(d)}if(state==='lose'||state==='win'){if(e.key==='Enter'||e.key===' '){click('again')}}if(state==='title'&&(e.key==='Enter'||e.key===' '))click('start');if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')targetX=Math.max(50,targetX-70);if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')targetX=Math.min(W-50,targetX+70)});
 </script></body></html>
