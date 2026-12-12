@@ -65,7 +65,7 @@ function updateMaze(){const m=M;m.t++;if(m.inv>0)m.inv--;if(m.msgT>0)m.msgT--;
  // scorpions
  for(const s of m.sc){if(s.anim<1){s.anim=Math.min(1,s.anim+.05)}else{const c=m.w[s.cy][s.cx];let opts=Object.keys(DIRS).filter(d=>!c[d]);const nb=opts.filter(d=>d!==s.last);if(nb.length)opts=nb;const d=opts[Math.random()*opts.length|0];s.fx=s.cx;s.fy=s.cy;s.cx+=DIRS[d][0];s.cy+=DIRS[d][1];s.last=OPP[d];s.dir=d;s.anim=0}
   const sx=s.fx+(s.cx-s.fx)*s.anim,sy=s.fy+(s.cy-s.fy)*s.anim,px=m.fx+(m.cx-m.fx)*m.anim,py=m.fy+(m.cy-m.fy)*m.anim;
-  if(m.inv<=0&&Math.hypot(sx-px,sy-py)<.55){m.lives--;sfx.hit();shake=14;m.inv=100;m.msg='Scorpion! Ouch!';m.msgT=60;m.cx=m.cy=m.fx=m.fy=0;m.anim=1;if(m.lives<=0)state='mlose'}}}
+  if(m.inv<=0&&Math.hypot(sx-px,sy-py)<.55){m.lives--;sfx.hit();shake=14;m.inv=100;m.msg='Scorpion! Ouch!';m.msgT=60;if(m.lives<=0)state='mlose'}}}
 const pat={};
 function drawMaze(){const m=M,cfg=m.cfg,cs=cfg.cell,ox=m.ox0(),oy=m.oy0();
  g.fillStyle='#120a04';g.fillRect(0,0,W,H);
