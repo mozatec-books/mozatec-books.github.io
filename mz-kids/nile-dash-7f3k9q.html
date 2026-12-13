@@ -101,6 +101,8 @@ function drawMaze(){const m=M,cfg=m.cfg,cs=cfg.cell,ox=m.ox0(),oy=m.oy0();
 // ---------- GAME ----------
 function reset(){sh=0;keys=0;lives=3;score=0;t=0;speed=4;objs=[];boatX=targetX=W/2;lastSpawn=0}
 function spawn(){const r=Math.random(),x=80+Math.random()*(W-160);
+ // Let players try steering toward a key before their first obstacle.
+ if(lastSpawn===0){objs.push({k:'key',x,y:-60});return}
  if(r<.55)objs.push({k:'croc',x,y:-140,dir:Math.random()<.5?-1:1,phase:Math.random()*6});else if(r<.8)objs.push({k:'key',x,y:-60});else objs.push({k:'rock',x,y:-60})}
 function update(){if(state==='maze'){updateMaze();return}if(state!=='play')return;t++;bob+=.1;if(sh>0)sh--;speed=4+Math.min(5,t/900);boatX+=(targetX-boatX)*.18;score+=1;
  if(t-lastSpawn>Math.max(24,56-t/60)){spawn();lastSpawn=t}
