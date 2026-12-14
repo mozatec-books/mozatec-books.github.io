@@ -92,7 +92,7 @@ function drawMaze(){const m=M,cfg=m.cfg,cs=cfg.cell,ox=m.ox0(),oy=m.oy0();
  const lx=ox+(px+.5)*cs,ly=oy+(py+.5)*cs;const gr=g.createRadialGradient(lx,ly,cs*2.4,lx,ly,cs*8);gr.addColorStop(0,'rgba(10,4,0,0)');gr.addColorStop(.6,'rgba(10,4,0,.25)');gr.addColorStop(1,'rgba(10,4,0,.62)');g.fillStyle=gr;g.fillRect(0,0,W,H);
  const wg=g.createRadialGradient(lx,ly,0,lx,ly,cs*2.6);wg.addColorStop(0,'rgba(255,170,60,.16)');wg.addColorStop(1,'rgba(255,170,60,0)');g.fillStyle=wg;g.fillRect(0,0,W,H);
  // HUD
- band(0,0,W,62);for(let i=0;i<cfg.keys;i++){g.globalAlpha=i<m.got?1:.3;sprite(I.ankh,34+i*38,31,26);g.globalAlpha=1}
+ band(0,0,W,62);for(let i=0;i<cfg.keys;i++){const kx=34+i*38;g.strokeStyle=i<m.got?GOLD:'rgba(232,184,48,.6)';g.lineWidth=2.5;g.beginPath();g.arc(kx,31,17,0,7);g.stroke();g.globalAlpha=i<m.got?1:.5;sprite(I.ankh,kx,31,26);g.globalAlpha=1}
  for(let i=0;i<3;i++){g.fillStyle=i<m.lives?'#ff5a5a':'#3a2a2a';g.beginPath();const hx=W-100+i*30,hy=30;g.moveTo(hx,hy+8);g.bezierCurveTo(hx-14,hy-4,hx-8,hy-16,hx,hy-7);g.bezierCurveTo(hx+8,hy-16,hx+14,hy-4,hx,hy+8);g.fill()}
  txt(cfg.name,W/2+8,41,24);
  if(m.t<150)txt('Find '+cfg.keys+' golden keys, then the golden door',W/2,95,20,'#fff');
@@ -132,7 +132,7 @@ function txt(s,x,y,sz,c=GOLD2,al='center'){g.font='bold '+sz+'px Georgia,serif';
 function wrap(s,x,y,sz,lh,maxw,c='#fff'){g.font=sz+'px Georgia,serif';g.textAlign='center';const w=s.split(' ');let l='';const L=[];for(const a of w){const tt=l+a+' ';if(g.measureText(tt).width>maxw){L.push(l);l=a+' '}else l=tt}L.push(l);L.forEach((q,i)=>{g.fillStyle='#000';g.fillText(q,x+1,y+i*lh+1);g.fillStyle=c;g.fillText(q,x,y+i*lh)})}
 const btns={};function addBtn(n,x,y,w,h,label,hot){btns[n]=[x,y,w,h];const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,hot?'#ff9a6a':GOLD2);gr.addColorStop(1,hot?'#c24a2a':'#c8901a');g.fillStyle=gr;g.beginPath();g.roundRect(x,y,w,h,16);g.fill();g.strokeStyle=LAPIS;g.lineWidth=4;g.stroke();g.strokeStyle=GOLD;g.lineWidth=1.5;g.beginPath();g.roundRect(x+6,y+6,w-12,h-12,11);g.stroke();g.font='bold 26px Georgia,serif';g.textAlign='center';g.fillStyle='#2a1500';g.fillText(label,x+w/2,y+h/2+9)}
 function clearBtns(){for(const k in btns)delete btns[k]}
-function hud(){band(0,0,W,62);for(let i=0;i<3;i++){g.globalAlpha=i<keys?1:.3;sprite(I.ankh,34+i*38,31,26);g.globalAlpha=1}
+function hud(){band(0,0,W,62);for(let i=0;i<3;i++){const kx=34+i*38;g.strokeStyle=i<keys?GOLD:'rgba(232,184,48,.6)';g.lineWidth=2.5;g.beginPath();g.arc(kx,31,17,0,7);g.stroke();g.globalAlpha=i<keys?1:.5;sprite(I.ankh,kx,31,26);g.globalAlpha=1}
  for(let i=0;i<3;i++){g.fillStyle=i<lives?'#ff5a5a':'#3a2a2a';g.beginPath();const hx=W-100+i*30,hy=30;g.moveTo(hx,hy+8);g.bezierCurveTo(hx-14,hy-4,hx-8,hy-16,hx,hy-7);g.bezierCurveTo(hx+8,hy-16,hx+14,hy-4,hx,hy+8);g.fill()}
  const sc0=score/10|0;if(sc0>best){best=sc0;try{localStorage.setItem('nd_best',best)}catch(e){}}txt(''+sc0,W/2+10,34,26);txt('Best '+best,W/2+10,56,13,'#fff')}
 let sh=0,wk=[],pt=[],ft=[],lt=[];function burst(x,y,c,n){for(let i=0;i<n;i++){const an=Math.random()*6.283,v=1.5+Math.random()*4;pt.push({x:x,y:y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,a:1,c:c})}}let best=+(localStorage.getItem('nd_best')||0);function draw(){if(loaded<names.length||!skyC){g.fillStyle='#0b1740';g.fillRect(0,0,W,H);return}
