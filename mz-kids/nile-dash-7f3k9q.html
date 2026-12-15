@@ -95,6 +95,8 @@ function drawMaze(){const m=M,cfg=m.cfg,cs=cfg.cell,ox=m.ox0(),oy=m.oy0();
  band(0,0,W,62);for(let i=0;i<cfg.keys;i++){const kx=34+i*38;g.strokeStyle=i<m.got?GOLD:'rgba(232,184,48,.6)';g.lineWidth=2.5;g.beginPath();g.arc(kx,31,17,0,7);g.stroke();g.globalAlpha=i<m.got?1:.5;sprite(I.ankh,kx,31,26);g.globalAlpha=1}
  for(let i=0;i<3;i++){g.fillStyle=i<m.lives?'#ff5a5a':'#3a2a2a';g.beginPath();const hx=W-100+i*30,hy=30;g.moveTo(hx,hy+8);g.bezierCurveTo(hx-14,hy-4,hx-8,hy-16,hx,hy-7);g.bezierCurveTo(hx+8,hy-16,hx+14,hy-4,hx,hy+8);g.fill()}
  txt(cfg.name,W/2+8,41,24);
+ txt('Press and hold to move',W/2,898,24);
+ txt('Or use the arrow keys',W/2,929,19,'#fff');
  if(m.t<150)txt('Find '+cfg.keys+' golden keys, then the golden door',W/2,95,20,'#fff');
  if(m.msgT>0)txt(m.msg,W/2,m.t<150?125:95,22,'#fff')}
 
