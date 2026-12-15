@@ -80,6 +80,26 @@ nav.main{margin-right:auto;margin-left:0}
 #riddle{scroll-margin-top:16px}#riddle h2::before{content:none}.mz-video-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0}.mz-video-card{background:#fff;border:2px solid #efe6d4;border-radius:18px;overflow:hidden}.mz-video-still{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:16/10;background:#1c2a56;cursor:pointer}.mz-video-still img{width:100%;height:100%;object-fit:cover}.mz-video-still span{display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;background:#1c2a56;border:2px solid #fff;border-radius:50%;width:49px;height:49px;font-size:21px}.mz-video-still:focus-visible{outline:4px solid #ffc93c;outline-offset:-5px}.mz-video-text{padding:10px 12px 14px}.mz-video-text h3{font-size:1.04rem;line-height:1.25}.mz-video-text p{font-size:.9rem;line-height:1.3;margin-top:5px}.mz-video-dialog{position:fixed;inset:0;margin:auto;border:2px solid #efe6d4;border-radius:18px;background:#fffaf1;color:#1c2a56;padding:14px 14px 10px;width:min(94vw,460px);max-height:96dvh}.mz-video-dialog::backdrop{background:#12163ad9}.mz-video-dialog .mz-video-close{display:block;margin-inline-start:auto;padding:6px 12px;min-height:44px;border:2px solid #1c2a56;border-radius:999px;background:#fff;font:inherit;cursor:pointer}.mz-video-dialog iframe{display:block;border:0;width:min(100%,400px);height:min(63dvh,578px);margin:8px auto;background:#12163a;border-radius:10px}.mz-video-direct{display:block;text-align:center;min-height:34px;padding-top:5px}@media(max-width:650px){.mz-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
+<style id="mz-baba-launch-style">
+#mz-baba-launch{margin-block:18px 20px;color:var(--navy)}
+#mz-baba-launch .mz-launch-panel{display:grid;grid-template-columns:minmax(0,1fr) clamp(64px,21vw,112px);gap:14px;align-items:center;padding:clamp(13px,4vw,22px);border:2px solid #e7d5ab;border-radius:22px;background:linear-gradient(135deg,#fff8e8,#f2edff)}
+#mz-baba-launch .mz-launch-cover{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 5px 12px #181a4233}
+#mz-baba-launch .mz-launch-kicker{font-size:13px;font-weight:700;color:#684823}
+#mz-baba-launch h2{font-size:clamp(23px,5vw,36px);line-height:1.1;margin-block:4px 8px;color:var(--navy)}
+#mz-baba-launch h2::before{content:none}
+#mz-baba-launch .mz-launch-description{font-size:14px;line-height:1.45}
+#mz-baba-launch .mz-launch-cta{display:inline-flex;align-items:center;min-height:44px;white-space:normal;margin-block-start:12px}
+#mz-baba-launch .mz-sample{grid-column:1/-1;border-block-start:1px solid #e3d9c8;padding-block-start:9px}
+#mz-baba-launch .mz-sample-links{display:flex;flex-wrap:wrap;gap:5px 9px;margin-block-start:5px}
+#mz-baba-launch .mz-sample-links a{display:inline-flex;align-items:center;min-height:44px;padding:5px 10px;border:1px solid #c8bddd;border-radius:13px;background:white;color:var(--navy);font-weight:700;font-size:13px;text-decoration:none}
+#mz-christmas-clock{margin-block:10px 0;padding:12px 14px;border:1px solid #e9ca75;border-radius:15px;background:#fff4d9;color:#742813;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:13px;line-height:1.3}
+#mz-christmas-clock[hidden],#mz-christmas-clock [hidden]{display:none}
+#mz-christmas-clock .mz-clock-numbers{display:flex;flex-wrap:wrap;gap:5px}
+#mz-christmas-clock .mz-clock-numbers span{display:inline-flex;align-items:center;gap:3px;background:#fff;border:1px solid #efd9a2;border-radius:8px;padding:4px 6px}
+#mz-christmas-clock strong{font-variant-numeric:tabular-nums}
+#mz-christmas-clock a{color:#742813;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+#thank-you-baba{scroll-margin-block-start:86px}
+</style>
 </head>
 <body>
 <div class="xmas-greet"><span class="tw" style="top:6px;left:7%">&#10022;</span><span class="tw" style="top:14px;left:22%;animation-delay:.5s">&#10022;</span><span class="tw" style="top:5px;right:12%;animation-delay:.9s">&#10022;</span><span class="tw" style="top:16px;right:26%;animation-delay:.3s">&#10022;</span><span class="tw" style="top:9px;left:45%;animation-delay:1.2s">&#10022;</span><span class="tw" style="top:12px;right:44%;animation-delay:.7s">&#10022;</span><p class="g1">&#10022; كريسماس سعيد وعام جديد مبارك! &#10022;</p><p class="g2">أطيب التمنيات لكم ولأبطالكم الصغار من عائلة MZ Kids &#10022;</p></div>
@@ -107,6 +127,52 @@ nav.main{margin-right:auto;margin-left:0}
 </header>
 
 <main>
+
+<section class="wrap" id="mz-baba-launch" aria-labelledby="mz-baba-launch-title">
+  <div class="mz-launch-panel">
+    <div>
+      <p class="mz-launch-kicker">جديد من MZ Kids</p>
+      <h2 id="mz-baba-launch-title">شكرًا يا بابا</h2>
+      <p class="mz-launch-description">أب وطفله يضعان يديهما على نفس النافذة. بعض الأشياء لا تحتاج إلى كلام.</p>
+      <a class="buy mz-launch-cta" href="#thank-you-baba">شاهد النسختين، كل نسخة بـ 7 دولارات</a>
+    </div>
+    <img class="mz-launch-cover" src="https://pe56d.s3.amazonaws.com/o_1k9qlrlri67njhj1fl0tnnvkj1k.jpg" alt="" width="1173" height="2283" decoding="async">
+    <div class="mz-sample">
+      <strong>اقرأ البداية مجانًا</strong>
+      <div class="mz-sample-links"><a href="https://payhip.com/b/Nsq7L">PDF بالعربية</a><a href="https://payhip.com/b/AcTfm">PDF بالإنجليزية</a></div>
+    </div>
+  </div>
+  <div id="mz-christmas-clock" hidden>
+    <span><b>العد التنازلي للكريسماس</b>، <time datetime="2026-12-25">٢٥ ديسمبر</time></span>
+    <span class="mz-clock-numbers" hidden><span><strong></strong> أيام</span><span><strong></strong> ساعات</span><span><strong></strong> دقائق</span></span>
+    <b class="mz-clock-greeting" hidden>عيد ميلاد مجيد!</b>
+    
+  </div>
+</section>
+<script>
+(() => {
+  const clock = document.getElementById('mz-christmas-clock');
+  const counter = clock.querySelector('.mz-clock-numbers');
+  const fields = Array.from(counter.querySelectorAll('strong'));
+  const festive = clock.querySelector('.mz-clock-greeting');
+  const start = Date.parse('2026-12-25T00:00:00+03:00');
+  const end = Date.parse('2026-12-26T00:00:00+03:00');
+  const format = new Intl.NumberFormat(document.documentElement.lang, {minimumIntegerDigits:2});
+  const update = () => {
+    const now = Date.now();
+    if (now >= end) { clock.hidden = true; return; }
+    clock.hidden = false;
+    counter.hidden = now >= start;
+    festive.hidden = now < start;
+    if (now < start) {
+      const mins = Math.ceil((start - now) / 60000);
+      [Math.floor(mins / 1440), Math.floor(mins / 60) % 24, mins % 60].forEach((n, i) => fields[i].textContent = format.format(n));
+    }
+    setTimeout(update, Math.min(15000, (now < start ? start : end) - now));
+  };
+  update();
+})();
+</script>
 
 <section class="hero wrap">
   <img class="logo-big" src="../logo.jpg" alt="شعار MZ Kids Printable Books">
