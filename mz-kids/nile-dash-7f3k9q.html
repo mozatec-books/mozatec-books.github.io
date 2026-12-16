@@ -151,6 +151,7 @@ let sh=0,wk=[],pt=[],ft=[],lt=[];function burst(x,y,c,n){for(let i=0;i<n;i++){co
   for(let i=pt.length-1;i>=0;i--){const p=pt[i];p.x+=p.vx;p.y+=p.vy+speed*.3;p.a-=.03;if(p.a<=0){pt.splice(i,1);continue}g.save();g.globalAlpha=p.a;g.fillStyle=p.c;g.shadowColor=p.c;g.shadowBlur=8;g.beginPath();g.arc(p.x,p.y,3.5*p.a+1,0,7);g.fill();g.restore()}
   for(let i=ft.length-1;i>=0;i--){const f=ft[i];f.y-=1.6;f.a-=.02;if(f.a<=0){ft.splice(i,1);continue}g.save();g.globalAlpha=f.a;txt(f.s,f.x,f.y,30,f.c);g.restore()}
   if(flash>0){g.fillStyle='rgba(255,220,100,'+flash/22+')';g.fillRect(0,0,W,H);flash--}
+  if(state==='play'&&t<150){g.save();g.globalAlpha=Math.min(1,(150-t)/25);g.fillStyle='rgba(8,14,46,.86)';g.strokeStyle=GOLD;g.lineWidth=2;g.beginPath();g.roundRect(W/2-196,864,392,66,14);g.fill();g.stroke();txt('Drag left or right to steer',W/2,891,25);txt('Or use the left and right arrow keys',W/2,915,17,'#fff');g.restore()}
   hud();if(msgT>0){msgT--;txt(msg,W/2,110,26,'#fff')}
   clearBtns();
   if(state==='lose'){g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,W,H);frame(50,300,W-100,330);txt('The Nile won this time!',W/2,400,34);txt('Keys: '+keys+'/3',W/2,450,28,'#fff');addBtn('again',W/2-110,500,220,70,'TRY AGAIN')}
