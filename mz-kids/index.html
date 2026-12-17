@@ -357,6 +357,9 @@
       <h3 id="thank-you-baba-title">Thank You, Baba</h3>
     </div>
     <p class="series-desc">At a hospital window, a child and his dad press their hands to the glass. A story about the ways a father says “I love you” without words.</p>
+    <video id="baba-emotional-short" aria-labelledby="thank-you-baba-title" controls playsinline preload="none" poster="https://pe56d.s3.amazonaws.com/o_1k9qlpesaksd1hk2duh2t615sm1h.jpg" width="1080" height="1920" style="display:block;width:min(100%,320px);height:auto;aspect-ratio:9/16;object-fit:contain;margin:0 auto 1.25rem;border-radius:14px;background:#12192a">
+      <source src="thank-you-baba-emotional-short-8a8e4cd4.mp4" type="video/mp4">
+    </video>
     <div class="grid">
       <div class="card" data-baba-edition="en">
         <div class="media"><img src="https://pe56d.s3.amazonaws.com/o_1k9qlpesaksd1hk2duh2t615sm1h.jpg" alt="English edition cover of Thank You, Baba" width="1173" height="2283" loading="lazy" decoding="async"></div>
@@ -673,8 +676,9 @@ document.body.appendChild(s);
 }
 var btn=document.getElementById('musicToggle'),au=document.getElementById('xmasMusic');
 au.volume=0.25;
-var started=false;
-function startMusic(){if(started)return;started=true;au.play().then(function(){btn.classList.add('playing');btn.setAttribute('aria-pressed','true');}).catch(function(){started=false;});}
+var started=false,baba=document.getElementById('baba-emotional-short');
+if(baba){baba.addEventListener('play',function(){if(!au.paused)au.pause();started=false;btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');});}
+function startMusic(){if(started||(baba&&!baba.paused&&!baba.ended))return;started=true;au.play().then(function(){btn.classList.add('playing');btn.setAttribute('aria-pressed','true');}).catch(function(){started=false;});}
 au.play().then(function(){started=true;btn.classList.add('playing');btn.setAttribute('aria-pressed','true');}).catch(function(){
 ['pointerdown','touchstart','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,startMusic,{once:false,passive:true});});
 });
