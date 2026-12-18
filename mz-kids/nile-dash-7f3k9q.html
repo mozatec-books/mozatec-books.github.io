@@ -158,7 +158,8 @@ let sh=0,wk=[],pt=[],ft=[],lt=[];function burst(x,y,c,n){for(let i=0;i<n;i++){co
   clearBtns();
   if(state==='lose'){g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,W,H);frame(50,300,W-100,330);txt('The Nile won this time!',W/2,400,34);txt('Keys: '+keys+'/3',W/2,450,28,'#fff');addBtn('again',W/2-110,500,220,70,'TRY AGAIN')}
   if(state==='riddle'){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,W,H);frame(30,130,W-60,650);txt('You found 3 keys!',W/2,215,34);txt('RIDDLE OF THE STONE',W/2,265,24,'#fff');wrap('I rise every day and make the Nile smile. Without me, nothing lives. Who am I?',W/2,325,26,36,400);
-   ['The Moon','The Sun','A Star'].forEach((a,i)=>addBtn('a'+i,W/2-120,470+i*95,240,68,a,riddleSel===i))}}
+   ['The Moon','The Sun','A Star'].forEach((a,i)=>addBtn('a'+i,W/2-120,470+i*95,240,68,a,riddleSel===i));
+   if(riddleSel>=0)txt(riddleSel===1?'Correct! Entering the maze...':'Not quite. Try another answer.',W/2,435,20,riddleSel===1?GOLD2:'#fff');}}
  else if(state==='maze'){drawMaze();clearBtns()}
  else if(state==='mlose'){drawMaze();g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,W,H);frame(50,300,W-100,330);txt('Lost in the pyramid!',W/2,400,32);txt('Keys: '+M.got+'/'+M.cfg.keys,W/2,450,28,'#fff');clearBtns();addBtn('mretry',W/2-110,500,220,70,'TRY AGAIN')}
  else if(state==='win'){g.drawImage(I.win,0,0,W,H);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,W,H);frame(24,60,W-48,250);txt('The Sun! Ra opens the door',W/2,120,30);wrap('Twice a year, on Feb 22 and Oct 22, the sunrise lines up with the temple of Abu Simbel and lights the hidden chamber.',W/2,165,22,30,400);
@@ -169,7 +170,7 @@ function loop(){update();draw();requestAnimationFrame(loop)}loop();
 function startDemo(){reset();state='play';t=200;speed=5;keys=1;objs=[{k:'croc',x:150,y:250,dir:1,phase:0},{k:'croc',x:390,y:520,dir:-1,phase:3},{k:'key',x:300,y:380},{k:'rock',x:90,y:600}];boatX=targetX=250}
 setTimeout(()=>{if(hs==='#play')reset(),state='play';if(hs==='#demo')startDemo();if(hs==='#lose')reset(),state='lose';if(hs==='#riddle'){reset();keys=3;state='riddle'}if(hs==='#win')state='win';if(hs==='#maze1')startMaze(1);if(hs==='#maze2')startMaze(2)},300);
 function pos(e){const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return[(p.clientX-r.left)*W/r.width,(p.clientY-r.top)*H/r.height]}
-function click(k){if(k==='mretry'){startMaze(M.L);return}if(k==='start'||k==='again'){reset();state='play';sfx.splash()}else if(k[0]==='a'){const i=+k[1];riddleSel=i;if(i===1){sfx.ok();setTimeout(()=>{startMaze(1)},600)}else sfx.no()}}
+function click(k){if(k==='mretry'){startMaze(M.L);return}if(k==='start'||k==='again'){reset();state='play';sfx.splash()}else if(k[0]==='a'&&state==='riddle'&&riddleSel!==1){const i=+k[1];riddleSel=i;if(i===1){sfx.ok();setTimeout(()=>{startMaze(1)},600)}else sfx.no()}}
 let activePointer=null;
 function press(e){if(activePointer!==null||!e.isPrimary||e.button!==0)return;e.preventDefault();audio();const[x,y]=pos(e);for(const k in btns){const[a,b,w,h]=btns[k];if(x>a&&x<a+w&&y>b&&y<b+h){click(k);return}}if(state==='play'||state==='maze'){activePointer=e.pointerId;cv.setPointerCapture(e.pointerId);if(state==='play')targetX=Math.max(50,Math.min(W-50,x));else{mdown=true;mp=[x,y]}}}
 function endPointer(e){if(e.pointerId===activePointer){activePointer=null;mdown=false}}
