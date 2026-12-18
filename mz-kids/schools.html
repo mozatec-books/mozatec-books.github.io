@@ -14,6 +14,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=4">
+<style id="mz-season-end">
+html.mz-season-over :is(.xmas-greet,#christmas-offers,#mz-christmas-clock,.side-festive,.snow,#musicToggle,a[href="#christmas-offers"]){display:none!important}
+html.mz-season-over body::before,html.mz-season-over header.site::before,html.mz-season-over header.site::after,html.mz-season-over .hero h1::after,html.mz-season-over h2::before{content:none!important}
+</style>
+<script>
+(() => {
+  const end = Date.parse('2026-12-26T00:00:00+03:00');
+  let timer;
+  function sync() {
+    clearTimeout(timer);
+    const remaining = end - Date.now();
+    if (remaining > 0) {
+      timer = setTimeout(sync, Math.min(remaining, 2147483647));
+      return;
+    }
+    document.documentElement.classList.add('mz-season-over');
+    const audio = document.getElementById('xmasMusic');
+    if (audio) audio.pause();
+  }
+  sync();
+  window.addEventListener('pageshow', sync);
+  document.addEventListener('visibilitychange', sync);
+})();
+</script>
 </head>
 <body>
 <div class="xmas-greet"><span class="tw" style="top:6px;left:7%">&#10022;</span><span class="tw" style="top:14px;left:22%;animation-delay:.5s">&#10022;</span><span class="tw" style="top:5px;right:12%;animation-delay:.9s">&#10022;</span><span class="tw" style="top:16px;right:26%;animation-delay:.3s">&#10022;</span><span class="tw" style="top:9px;left:45%;animation-delay:1.2s">&#10022;</span><span class="tw" style="top:12px;right:44%;animation-delay:.7s">&#10022;</span><p class="g1">&#127876; Merry Christmas &amp; a Happy New Year! &#127876;</p><p class="g2">Warm wishes to you and your little heroes from the MZ Kids family &#10024;</p></div>
@@ -136,6 +160,7 @@
 <audio id="xmasMusic" src="/mz-kids/jingle-bells.mp3" loop preload="none"></audio>
 <script>
 (function(){
+if(document.documentElement.classList.contains('mz-season-over'))return;
 var bits=['\u2744','\u2744','\u2744','\u2745','\u2736','\u2B50','\u{1F381}','\u{1F339}','\u273F'];
 var n=window.innerWidth<700?12:26;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)n=0;
@@ -153,7 +178,8 @@ document.body.appendChild(s);
 var btn=document.getElementById('musicToggle'),au=document.getElementById('xmasMusic');
 au.volume=0.25;
 var started=false;
-function startMusic(){if(started)return;started=true;au.play().then(function(){btn.classList.add('playing');btn.textContent='\u{1F50A}';}).catch(function(){started=false;});}
+function startMusic(){if(document.documentElement.classList.contains('mz-season-over'))return;
+if(started)return;started=true;au.play().then(function(){btn.classList.add('playing');btn.textContent='\u{1F50A}';}).catch(function(){started=false;});}
 au.play().then(function(){started=true;btn.classList.add('playing');btn.textContent='\u{1F50A}';}).catch(function(){
 ['pointerdown','touchstart','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,startMusic,{once:false,passive:true});});
 });
