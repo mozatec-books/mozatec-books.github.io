@@ -123,6 +123,15 @@ html.mz-season-over body::before,html.mz-season-over header.site::before,html.mz
   document.addEventListener('visibilitychange', sync);
 })();
 </script>
+<style id="mz-baba-read-along-style">
+.mz-baba-listen{border:2px solid #e7d5ab;border-radius:16px;background:#fffbef;margin-block:12px 16px;max-width:660px;color:var(--navy);overflow:hidden;scroll-margin-block-start:86px}
+.mz-baba-listen summary{display:list-item;cursor:pointer;min-height:44px;padding:11px 14px;font-weight:700;line-height:1.4}
+.mz-baba-listen summary::marker{color:#76511e}
+.mz-baba-listen .mz-baba-listen-meta{display:block;margin-inline-start:1.05em;font-size:13px;font-weight:400}
+.mz-baba-listen .mz-baba-listen-player{display:grid;gap:4px;justify-items:center;padding:4px 12px 12px;text-align:center}
+.mz-baba-listen iframe,.mz-baba-listen video{width:min(100%,238px);aspect-ratio:9/16;display:block;border:0;background:#111e36;border-radius:12px;object-fit:contain}
+.mz-baba-listen-credit{color:var(--navy);font-size:13px;margin-block-start:3px}
+</style>
 </head>
 <body>
 <div class="xmas-greet"><span class="tw" style="top:6px;left:7%">&#10022;</span><span class="tw" style="top:14px;left:22%;animation-delay:.5s">&#10022;</span><span class="tw" style="top:5px;right:12%;animation-delay:.9s">&#10022;</span><span class="tw" style="top:16px;right:26%;animation-delay:.3s">&#10022;</span><span class="tw" style="top:9px;left:45%;animation-delay:1.2s">&#10022;</span><span class="tw" style="top:12px;right:44%;animation-delay:.7s">&#10022;</span><p class="g1">&#10022; Merry Christmas &amp; a Happy New Year! &#10022;</p><p class="g2">Warm wishes to you and your little heroes from the MZ Kids family &#10022;</p></div>
@@ -385,6 +394,15 @@ html.mz-season-over body::before,html.mz-season-over header.site::before,html.mz
     <video id="baba-emotional-short" aria-labelledby="thank-you-baba-title" controls playsinline preload="none" poster="https://pe56d.s3.amazonaws.com/o_1k9qlpesaksd1hk2duh2t615sm1h.jpg" width="1080" height="1920" style="display:block;width:min(100%,320px);height:auto;aspect-ratio:9/16;object-fit:contain;margin:0 auto 1.25rem;border-radius:14px;background:#12192a">
       <source src="thank-you-baba-emotional-short-8a8e4cd4.mp4" type="video/mp4">
     </video>
+    <details class="mz-baba-listen" id="baba-read-along">
+      <summary>Read and listen: English excerpt<span class="mz-baba-listen-meta">A short sample with English narration and text</span></summary>
+      <div class="mz-baba-listen-player">
+        <video controls playsinline preload="none" poster="https://pe56d.s3.amazonaws.com/o_1k9qlpesaksd1hk2duh2t615sm1h.jpg" aria-label="Play the English read-along excerpt">
+          <source src="/mz-kids/thank-you-baba-english-read-along-chapter-five-2892e643.mp4" type="video/mp4">
+        </video>
+        <span class="mz-baba-listen-credit">Story by MZ</span>
+      </div>
+    </details>
     <div class="grid">
       <div class="card" data-baba-edition="en">
         <div class="media"><img src="https://pe56d.s3.amazonaws.com/o_1k9qlpesaksd1hk2duh2t615sm1h.jpg" alt="English edition cover of Thank You, Baba" width="1173" height="2283" loading="lazy" decoding="async"></div>
@@ -703,9 +721,18 @@ document.body.appendChild(s);
 var btn=document.getElementById('musicToggle'),au=document.getElementById('xmasMusic');
 au.volume=0.25;
 var started=false,baba=document.getElementById('baba-emotional-short');
-if(baba){baba.addEventListener('play',function(){if(!au.paused)au.pause();started=false;btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');});}
+var excerptVideo=document.querySelector('#baba-read-along video');
+if(baba){baba.addEventListener('play',function(){if(excerptVideo)excerptVideo.pause();if(!au.paused)au.pause();started=false;btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');});}
+if(excerptVideo){
+  excerptVideo.addEventListener('play',function(){
+    if(baba)baba.pause();
+    au.pause();started=false;btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');
+  });
+  var excerptPanel=excerptVideo.closest('details');
+  excerptPanel.addEventListener('toggle',function(){if(!excerptPanel.open)excerptVideo.pause();});
+}
 function startMusic(){if(document.documentElement.classList.contains('mz-season-over'))return;
-if(started||(baba&&!baba.paused&&!baba.ended))return;started=true;au.play().then(function(){btn.classList.add('playing');btn.setAttribute('aria-pressed','true');}).catch(function(){started=false;});}
+if(started||(baba&&!baba.paused&&!baba.ended)||(excerptVideo&&!excerptVideo.paused&&!excerptVideo.ended))return;started=true;au.play().then(function(){btn.classList.add('playing');btn.setAttribute('aria-pressed','true');}).catch(function(){started=false;});}
 au.play().then(function(){started=true;btn.classList.add('playing');btn.setAttribute('aria-pressed','true');}).catch(function(){
 ['pointerdown','touchstart','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,startMusic,{once:false,passive:true});});
 });
