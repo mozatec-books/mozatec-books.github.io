@@ -100,7 +100,9 @@ function drawMaze(){const m=M,cfg=m.cfg,cs=cfg.cell,ox=m.ox0(),oy=m.oy0();
  txt('Or use the arrow keys',W/2,929,19,'#fff');
  if(m.got===cfg.keys)txt('Door unlocked! Find the glowing exit',W/2,95,21);
  else if(m.t<150)txt('Find '+cfg.keys+' golden keys, then the golden door',W/2,95,20,'#fff');
- if(m.msgT>0)txt(m.msg,W/2,(m.t<150||m.got===cfg.keys)?125:95,22,'#fff')}
+ if(m.msgT>0){const y=(m.t<150||m.got===cfg.keys)?125:95;
+  if(m.msg==='Scorpion! Ouch!'&&m.lives>0){g.fillStyle='#3a1b13';g.strokeStyle='#ffab75';g.lineWidth=2;g.beginPath();g.roundRect(W/2-156,y-22,312,34,11);g.fill();g.stroke();txt('Scorpion sting! -1 heart',W/2,y+1,21,'#fff0dd')}
+  else txt(m.msg,W/2,y,22,'#fff')}}
 
 // ---------- GAME ----------
 function reset(){sh=0;keys=0;lives=3;score=0;t=0;speed=4;objs=[];boatX=targetX=W/2;lastSpawn=0}
