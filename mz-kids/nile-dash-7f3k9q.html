@@ -103,6 +103,7 @@ function drawMaze(){const m=M,cfg=m.cfg,cs=cfg.cell,ox=m.ox0(),oy=m.oy0();
  else {const left=cfg.keys-m.got;txt(left+' golden key'+(left===1?'':'s')+' left to unlock the door',W/2,95,20,'#fff')}
  if(m.msgT>0){const y=125;
   if(m.msg==='Scorpion! Ouch!'&&m.lives>0){g.fillStyle='#3a1b13';g.strokeStyle='#ffab75';g.lineWidth=2;g.beginPath();g.roundRect(W/2-156,y-22,312,34,11);g.fill();g.stroke();txt('Scorpion sting! -1 heart',W/2,y+1,21,'#fff0dd')}
+  else if(m.msg.startsWith('Golden key ')){g.save();g.fillStyle='#1b2419';g.strokeStyle=GOLD;g.lineWidth=2;g.beginPath();g.roundRect(W/2-115,y-22,230,34,11);g.fill();g.stroke();sprite(I.ankh,W/2-85,y-7,23);txt('Key found: '+m.got+'/'+cfg.keys,W/2+11,y+1,21,GOLD2);g.restore()}
   else txt(m.msg,W/2,y,22,'#fff')}}
 
 // ---------- GAME ----------
