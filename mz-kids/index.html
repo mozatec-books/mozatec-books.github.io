@@ -862,7 +862,14 @@ else{au.pause();started=false;btn.classList.remove('playing');btn.setAttribute('
     yes.onclick = function () {
       clearPill();
       send(item, stars, function (ok) {
-        if (ok) { box.setAttribute('data-mine', String(stars)); paintOne(box, stars, true); }
+        if (ok) { box.setAttribute('data-mine', String(stars)); paintOne(box, stars, true); return; }
+        // Never leave a tap looking saved when it was not.
+        pill.textContent = '';
+        var msg = document.createElement('span'); msg.className = 'q';
+        msg.textContent = 'That rating did not save. Ratings are open to library readers - a free six-hour trial is enough.';
+        var close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close';
+        close.onclick = clearPill;
+        pill.appendChild(msg); pill.appendChild(close); pill.style.display = 'flex';
       });
     };
     no.onclick = clearPill;
@@ -879,7 +886,7 @@ else{au.pause();started=false;btn.classList.remove('playing');btn.setAttribute('
       s.setAttribute('data-n', String(i));
       box.appendChild(s);
     }
-    if (canRate) {
+    if (canRate && canRateNow) {
       box.classList.add('can');
       box.onclick = function (ev) {
         var el = ev.target;
@@ -887,7 +894,7 @@ else{au.pause();started=false;btn.classList.remove('playing');btn.setAttribute('
         ask(box.getAttribute('data-item'), Number(el.getAttribute('data-n')), box);
       };
     } else {
-      box.title = 'Sign in to the library to rate';
+      box.title = 'Ratings are open to library readers. A free trial takes an email and 30 seconds.';
     }
   }
   function paintAll(map) {
@@ -896,9 +903,11 @@ else{au.pause();started=false;btn.classList.remove('playing');btn.setAttribute('
       if (box) paintOne(box, map[box.getAttribute('data-item')] || 0, 0);
     });
   }
-  fetch(GATE + '/api/ratings?items=' + encodeURIComponent(ids.join(',')))
+  var canRateNow = false;
+  fetch(GATE + '/api/ratings?items=' + encodeURIComponent(ids.join(',')),
+        { headers: pass ? { 'Authorization': 'Bearer ' + pass } : {} })
     .then(function (r) { return r.json(); })
-    .then(function (d) { paintAll((d && d.a) || {}); })
+    .then(function (d) { canRateNow = !!(d && d.can_rate); paintAll((d && d.a) || {}); })
     .catch(function () { paintAll({}); });
 })();
 </script>
